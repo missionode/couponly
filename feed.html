@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Feed - Couponly</title>
+    <script>
+      window.tailwind = { config: { theme: { extend: {} } } }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body class="bg-slate-50">
+    <div id="header-placeholder"></div>
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-3xl font-bold text-slate-800" data-content="feed_heading">Discover Coupons</h1>
+
+            <div class="mt-6 p-4 bg-white rounded-lg shadow-sm border">
+                <div id="feed-status" class="text-center text-slate-600 font-medium">
+                    <p>Getting your location to find nearby coupons...</p>
+                </div>
+                <div id="feed-filters" class="hidden">
+                    <label for="proximity-slider" class="block text-sm font-medium text-slate-700">
+                        Show coupons within: <span id="proximity-value" class="font-bold text-sky-600">1 km</span>
+                    </label>
+                    <input type="range" id="proximity-slider" min="1" max="100" value="1" class="w-full mt-2 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <input type="search" id="feed-search" class="w-full px-4 py-3 border border-slate-300 rounded-lg shadow-sm" data-content-placeholder="feed_search_placeholder">
+            </div>
+
+            <div id="feed-coupons-grid" class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                </div>
+        </div>
+    </main>
+
+    <div id="coupon-modal" class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50">
+        </div>
+    
+    <script>document.getElementById('coupon-modal').innerHTML = `<div class="bg-white rounded-lg p-6 max-w-sm w-full text-center"><h2 id="modal-title" class="text-2xl font-bold text-slate-800">Your Coupon</h2><p class="text-slate-500 mt-2">Have the creator scan this QR code to redeem.</p><div id="modal-qrcode" class="mt-4 p-4 bg-white rounded-md flex items-center justify-center mx-auto max-w-[256px]"></div><p id="modal-description" class="text-sm text-slate-600 mt-4"></p><button id="modal-close-btn" class="w-full mt-6 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-2 px-4 rounded-lg">Close</button></div>`;</script>
+    <script src="shared-header.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

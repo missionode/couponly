@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Couponly</title>
+    <script>
+      window.tailwind = {
+        config: {
+          theme: { 
+            extend: {} 
+          }
+        }
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body class="bg-slate-50">
+    <div id="header-placeholder"></div>
+    <main class="container mx-auto px-4 sm:px-6 lg:_8 py-8">
+        <div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-sm">
+            <div id="profile-view-mode"></div>
+            <form id="profile-edit-mode" class="hidden"></form>
+        </div>
+
+        <div id="creator-profile-section" class="hidden max-w-2xl mx-auto mt-8 bg-white p-6 rounded-lg shadow-sm">
+            <div id="creator-view-mode">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-slate-800">Creator Profile</h2>
+                    <a href="scanner.html?mode=validate" class="bg-amber-400 hover:bg-amber-500 text-white font-semibold py-2 px-4 rounded-lg text-sm flex items-center">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Validate Coupon
+                    </a>
+                </div>
+                <div class="mt-4"></div>
+                <button id="edit-creator-btn" class="w-full mt-6 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-2 px-4 rounded-lg">Edit Creator Profile</button>
+            </div>
+            <form id="creator-edit-mode" class="hidden"></form>
+        </div>
+
+        <div class="max-w-2xl mx-auto mt-8 grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+        <div class="max-w-2xl mx-auto mt-8 bg-white p-6 rounded-lg shadow-sm"></div>
+    </main>
+
+    <script>
+        document.querySelector('main').innerHTML = `
+        <div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-sm">
+            <div id="profile-view-mode">
+                <div class="flex items-center space-x-4">
+                    <img id="profile-avatar-view" src="https://picsum.photos/seed/avatar/128" alt="User Avatar" class="h-20 w-20 rounded-full object-cover">
+                    <div>
+                        <h1 id="profile-username-view" class="text-2xl font-bold text-slate-800">New User</h1>
+                        <p id="profile-bio-view" class="text-slate-500 mt-1">Complete your profile to add a bio!</p>
+                    </div>
+                </div>
+                <button id="edit-profile-btn" class="w-full mt-6 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-2 px-4 rounded-lg">Edit Profile</button>
+            </div>
+            <form id="profile-edit-mode" class="hidden">
+                <h2 class="text-xl font-bold text-slate-800 mb-4">Edit Your Profile</h2>
+                <div class="space-y-4">
+                    <div><label class="block text-sm font-medium text-slate-700">Username</label><input type="text" id="username-input" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm" required></div>
+                    <div><label class="block text-sm font-medium text-slate-700">Bio / Tagline</label><textarea id="bio-input" rows="2" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm"></textarea></div>
+                    <div><label class="block text-sm font-medium text-slate-700">Choose an Avatar</label><div id="avatar-selection-grid" class="mt-2 grid grid-cols-4 sm:grid-cols-6 gap-3"></div><input type="hidden" id="selected-avatar-url"></div>
+                </div>
+                <div class="mt-6 flex gap-4"><button id="save-profile-btn" type="submit" class="flex-1 bg-sky-500 text-white font-semibold py-2 px-4 rounded-lg">Save Changes</button><button id="cancel-edit-btn" type="button" class="flex-1 bg-slate-200 text-slate-800 font-semibold py-2 px-4 rounded-lg">Cancel</button></div>
+            </form>
+        </div>
+        <div id="creator-profile-section" class="hidden max-w-2xl mx-auto mt-8 bg-white p-6 rounded-lg shadow-sm">
+            <div id="creator-view-mode">
+                <div class="flex justify-between items-center"><h2 class="text-xl font-bold text-slate-800">Creator Profile</h2><a href="scanner.html?mode=validate" class="bg-amber-400 hover:bg-amber-500 text-white font-semibold py-2 px-4 rounded-lg text-sm flex items-center"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>Validate Coupon</a></div>
+                <div class="mt-4"><img id="creator-banner-view" src="https://picsum.photos/seed/banner/800/200" class="w-full h-32 object-cover rounded-lg bg-slate-100"><h3 id="creator-business-name-view" class="text-lg font-semibold mt-4">Business Name Not Set</h3><div id="creator-gallery-view" class="mt-4 grid grid-cols-3 gap-3"></div></div>
+                <button id="edit-creator-btn" class="w-full mt-6 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-2 px-4 rounded-lg">Edit Creator Profile</button>
+            </div>
+            <form id="creator-edit-mode" class="hidden">
+                 <h2 class="text-xl font-bold text-slate-800 mb-4">Edit Your Creator Profile</h2>
+                 <div class="space-y-4">
+                    <div><label class="block text-sm font-medium text-slate-700">Business / Service Name</label><input type="text" id="business-name-input" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm"></div>
+                    <div><label class="block text-sm font-medium text-slate-700">Choose a Banner Image</label><div id="banner-selection-grid" class="mt-2 grid grid-cols-3 gap-3"></div><input type="hidden" id="selected-banner-url"></div>
+                    <div><label class="block text-sm font-medium text-slate-700">Choose up to 3 Gallery Images</label><div id="gallery-selection-grid" class="mt-2 grid grid-cols-3 gap-3"></div></div>
+                 </div>
+                <div class="mt-6 flex gap-4"><button id="save-creator-btn" type="submit" class="flex-1 bg-amber-400 text-white font-semibold py-2 px-4 rounded-lg">Save Creator Info</button><button id="cancel-creator-btn" type="button" class="flex-1 bg-slate-200 text-slate-800 font-semibold py-2 px-4 rounded-lg">Cancel</button></div>
+            </form>
+        </div>
+        <div class="max-w-2xl mx-auto mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+             <div class="bg-white p-6 rounded-lg shadow-sm"><h2 class="text-lg font-semibold text-slate-700" data-content="profile_subheading_qr">Your Referral QR Code</h2><div id="qrcode" class="mt-4 p-4 bg-white rounded-md flex items-center justify-center mx-auto max-w-[256px]"></div><button id="save-qr-button" class="w-full mt-4 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-2 px-4 rounded-lg">Save QR Code</button></div>
+             <div class="bg-white p-6 rounded-lg shadow-sm"><h2 class="text-lg font-semibold text-slate-700" data-content="profile_subheading_id">Your Unique User ID</h2><p id="user-id-display" class="text-slate-500 font-mono bg-slate-100 p-3 rounded-md mt-4 text-center break-all"></p></div>
+        </div>
+        <div class="max-w-2xl mx-auto mt-8 bg-white p-6 rounded-lg shadow-sm">
+            <h2 class="text-lg font-semibold text-slate-700" data-content="profile_subheading_coupons">Your Created Coupons</h2>
+            <div id="coupons-list-container" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>`;
+    </script>
+    <script src="shared-header.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

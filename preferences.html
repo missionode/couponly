@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preferences - Couponly</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+      tailwind.config = {
+        theme: { extend: {} },
+        plugins: [ tailwindcss.plugins.typography, ],
+      }
+    </script>
+</head>
+<body class="bg-slate-50">
+    <div id="header-placeholder"></div>
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h1 class="text-3xl font-bold text-slate-800" data-content="preferences_heading">Preferences</h1>
+        <div class="mt-8 space-y-8 max-w-2xl">
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h2 class="text-xl font-semibold text-slate-700" data-content="preferences_backup_heading">File Backup</h2>
+                <p class="text-slate-500 mt-2" data-content="preferences_backup_desc">Download all your app data (users, coupons) into a single JSON file.</p>
+                <button onclick="exportData()" class="mt-4 bg-sky-500 hover:bg-sky-600 text-white font-semibold py-2 px-4 rounded-lg" data-content="preferences_backup_button">Export Data</button>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h2 class="text-xl font-semibold text-slate-700" data-content="preferences_import_heading">Import Data</h2>
+                <p class="text-slate-500 mt-2" data-content="preferences_import_desc">Restore your app data from a previously exported JSON file.</p>
+                 <input type="file" id="importFile" class="hidden"/>
+                <button onclick="document.getElementById('importFile').click()" class="mt-4 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-2 px-4 rounded-lg" data-content="preferences_import_button">Import Data</button>
+            </div>
+             <div class="bg-white p-6 rounded-lg shadow-sm opacity-50">
+                <h2 class="text-xl font-semibold text-slate-700" data-content="preferences_autosave_heading">Auto-Save</h2>
+                <p class="text-slate-500 mt-2" data-content="preferences_autosave_desc">Automatically save a backup to a chosen file. (Feature coming soon)</p>
+            </div>
+             <div class="bg-white p-6 rounded-lg shadow-sm opacity-50">
+                <h2 class="text-xl font-semibold text-slate-700" data-content="preferences_forget_heading">Forget Backup File</h2>
+                <p class="text-slate-500 mt-2" data-content="preferences_forget_desc">Remove the link to the auto-save file. (Feature coming soon)</p>
+                 <button class="mt-4 bg-red-100 text-red-800 font-semibold py-2 px-4 rounded-lg cursor-not-allowed" data-content="preferences_forget_button" disabled>Forget File</button>
+            </div>
+        </div>
+    </main>
+    <script src="shared-header.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help - Couponly</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+      tailwind.config = {
+        theme: { extend: {} },
+        plugins: [ tailwindcss.plugins.typography, ],
+      }
+    </script>
+</head>
+<body class="bg-slate-50">
+    <div id="header-placeholder"></div>
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-white p-8 rounded-lg shadow-sm max-w-4xl mx-auto">
+            <div class="prose lg:prose-xl">
+                <h1 data-content="help_heading">Help & FAQs</h1>
+                
+                <h2>What is Couponly?</h2>
+                <p>Couponly is a referral-only, coupon-driven platform where users can create, share, and utilize digital coupons. Its core is a self-sustaining community powered by a unique Proximity Score and a pay-per-use monetization model.</p>
+                
+                <h2>How do I join?</h2>
+                <p>You must be invited by an existing user. You will need to scan their referral QR code to create an account.</p>
+
+                <h2>What is a Proximity Score?</h2>
+                <p>This is the app's reputation and discovery metric. Your score increases every time one of your coupons is utilized by another user. Coupons from users with a higher Proximity Score are given more visibility in the discovery feed.</p>
+                
+                <h2>How does monetization work?</h2>
+                <p>A conceptual 1₹ daily subscription is charged to a user's account only on days they actually use a coupon. This ties the cost directly to the value received.</p>
+            </div>
+        </div>
+    </main>
+    <script src="shared-header.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

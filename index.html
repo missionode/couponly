@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-content="appName">Couponly</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+      tailwind.config = {
+        theme: { extend: {} },
+        plugins: [ tailwindcss.plugins.typography, ],
+      }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <div class="min-h-screen flex flex-col items-center justify-center bg-cover bg-center" style="background-image: url('https://picsum.photos/1920/1080?grayscale&blur=2');">
+        <main class="text-center bg-white/80 backdrop-blur-sm p-12 rounded-2xl shadow-2xl max-w-2xl mx-4">
+            <div class="flex items-center justify-center space-x-3 mb-6">
+                <div class="bg-sky-500 text-white font-bold text-3xl w-12 h-12 flex items-center justify-center rounded-xl">C</div>
+                <h1 class="text-5xl font-bold text-slate-900" data-content="appName">Couponly</h1>
+            </div>
+            <h2 class="text-3xl font-semibold mt-4" data-content="index_heading">Welcome to Couponly</h2>
+            <p class="text-slate-600 mt-2 text-lg" data-content="index_subheading">The exclusive, community-driven coupon platform.</p>
+            <div class="mt-8">
+                <button onclick="getStarted()" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-transform transform hover:scale-105" data-content="index_cta_button">Get Started</button>
+            </div>
+             <div class="mt-12 text-sm">
+                <a href="index-founder.html" class="text-slate-500 hover:text-sky-600">Are you a founder?</a>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
